@@ -897,6 +897,8 @@ h1, h2, h3 {
   height: 100%;
   object-fit: contain;
 }
+/* Logos with lots of built-in whitespace that read too small at the shared size */
+.logo-list .logo--lg img { transform: scale(1.8); }
 
 .marquee { overflow: hidden; }
 
