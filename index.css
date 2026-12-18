@@ -1478,3 +1478,105 @@ body { font-size: 1.1875rem; }
   color: var(--navy);
 }
 .program__note { font-size: 0.9375rem; font-style: italic; }
+
+/* ==========================================================================
+   Newsletter pop-up (free guides). Built by newsletter-popup.js.
+   ========================================================================== */
+.nl-popup {
+  --field-border: #6f8197;
+  width: min(460px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  overflow: auto;
+  background: #fff;
+  color: var(--ink);
+  border: 0;
+  border-top: 4px solid var(--red);
+  border-radius: var(--radius);
+  box-shadow: 0 24px 64px rgba(14, 26, 48, 0.28);
+}
+.nl-popup::backdrop { background: rgba(14, 26, 48, 0.55); }
+
+.nl-popup__body { display: grid; gap: 14px; padding: clamp(24px, 5vw, 36px); }
+.nl-popup__eyebrow { margin: 0; }
+.nl-popup__title { font-size: clamp(1.45rem, 4vw, 1.75rem); line-height: 1.2; outline: none; }
+.nl-popup__desc { color: var(--ink-soft); }
+
+.nl-popup__list { display: grid; gap: 8px; }
+.nl-popup__list li {
+  position: relative;
+  padding-left: 26px;
+  font-family: var(--serif);
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1.4;
+}
+.nl-popup__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 12px;
+  height: 12px;
+  background: var(--sky);
+  border-radius: 1px;
+}
+
+/* The form sits inside the pop-up, so drop its own card styling. */
+.nl-popup__form.contact-form {
+  gap: 16px;
+  margin-top: 6px;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+.nl-popup button { font: inherit; cursor: pointer; }
+.nl-popup .button { border: 0; font-size: 0.9375rem; font-weight: 700; }
+.nl-popup__done { justify-self: start; margin-top: 8px; }
+
+.nl-popup__decline {
+  justify-self: center;
+  padding: 8px 12px;
+  background: none;
+  border: 0;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.nl-popup__decline:hover { color: var(--navy); }
+.nl-popup__note { margin-top: -8px; text-align: center; }
+
+.nl-popup__close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--ink-soft);
+  font-size: 1.75rem;
+  line-height: 1;
+}
+.nl-popup__close:hover { color: var(--red); }
+
+/* Phones: slide up from the bottom as a sheet instead of a centered box. */
+@media (max-width: 599px) {
+  .nl-popup {
+    width: 100%;
+    max-width: 100%;
+    margin: auto 0 0;
+    max-height: 88dvh;
+    border-radius: 8px 8px 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nl-popup--animate[open] { animation: nl-popup-in 0.45s var(--ease); }
+  .nl-popup--animate[open]::backdrop { animation: nl-popup-fade 0.3s ease; }
+}
+@keyframes nl-popup-in { from { opacity: 0; transform: translateY(24px); } }
+@keyframes nl-popup-fade { from { opacity: 0; } }

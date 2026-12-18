@@ -200,8 +200,8 @@
             </div>
             <div class="blog-card__body">
               <p class="blog-card__meta"><span class="post__tag">Blog</span></p>
-              <h2 class="blog-card__title"><a href="blogs/smart-but-not-thriving.html">My Student Is Smart. Why are they struggling in college?</a></h2>
-              <p class="blog-card__excerpt">A longitudinal study published in Learning and Individual Differences found that self-regulation, help-seeking behavior, and metacognitive awareness collectively explained more variation in GPA outcomes than standardized test scores alone.</p>
+              <h2 class="blog-card__title"><a href="blogs/smart-but-not-thriving.html">My Student Is Smart. Why are They Struggling in College?</a></h2>
+              <p class="blog-card__excerpt">A study published in Metacognition and Learning found that non-cognitive factors (academic engagement, academic self-efficacy, regulation of behavior and context, and conscientiousness) alone explained 17–25% of the variance in GPA across three years.</p>
               <span class="blog-card__more" aria-hidden="true">Read article <span>&rarr;</span></span>
             </div>
           </li>
@@ -383,6 +383,9 @@
             // Google Analytics: record the signup (if GA is on the page).
             if (typeof window.gtag === 'function') window.gtag('event', 'sign_up', { method: 'newsletter' });
 
+            // Already subscribed: don't show the newsletter pop-up to this visitor.
+            try { localStorage.setItem('nlp_subscribed', '1'); } catch (err) {}
+
             // Give HubSpot a moment to send its request before we reset the form.
             setTimeout(showThanks, 400);
           }, true);
@@ -398,6 +401,7 @@
         </script>
   <script src="blog-search.js" defer></script>
   <script src="site.js" defer></script>
+<script src="newsletter-popup.js" defer></script>
 <!-- Start of HubSpot Embed Code -->
 <script type="text/javascript" id="hs-script-loader" async defer src="//js-na2.hs-scripts.com/247805107.js"></script>
 <!-- End of HubSpot Embed Code --></body>
